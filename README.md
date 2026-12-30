@@ -1,44 +1,63 @@
 # Helpdesk Ticket Router
 
-A compact ticket-routing example that predicts one of three queues and sends uncertain predictions to human review.
+![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
+![NLP](https://img.shields.io/badge/NLP-TF--IDF-5C6BC0)
+![Scikit-Learn](https://img.shields.io/badge/scikit--learn-Logistic%20Regression-F7931E?logo=scikit-learn&logoColor=white)
 
-**Stack:** Python ? NLP ? TF-IDF ? scikit-learn
+A confidence-aware NLP prototype that routes support tickets to Billing, Account Access or Technical Issue queues while sending uncertain requests to human review.
 
-## Features
+## What this project demonstrates
 
-- Converts text into word and phrase TF-IDF features.
-- Trains a class-balanced logistic regression model.
-- Applies a confidence threshold before assigning a queue.
-- Shows four example predictions, including an abstention case.
+- Text preprocessing through TF-IDF word and bigram features
+- Multiclass logistic regression training
+- Class-balanced learning
+- Prediction confidence extraction
+- Human-review fallback for low-confidence cases
+- A compact, reusable routing function
 
-## Method
+## Routing pipeline
 
-TF-IDF features feed a multinomial logistic regression classifier. If the largest class probability falls below the threshold, the result is `needs_human_review`.
+```text
+Ticket text
+    |
+    v
+TF-IDF vectorization
+    |
+    v
+Class-balanced logistic regression
+    |
+    v
+Maximum predicted probability
+    |
+    +-- Above threshold --> route to queue
+    `-- Below threshold --> needs_human_review
+```
+
+## Supported demo queues
+
+- `billing`
+- `account_access`
+- `technical_issue`
+- `needs_human_review`
 
 ## Run locally
 
-```bash
+```powershell
 python -m venv .venv
-# Windows: .venv\Scripts\activate
-# macOS/Linux: source .venv/bin/activate
+.venv\Scripts\activate
 pip install -r requirements.txt
 python main.py
 ```
 
-## Data
-
-The small training examples are embedded in `main.py` and are only for demonstrating the code path.
-
-## Limitations
-
-This toy corpus is too small to represent real support language or measure business performance. Add reviewed, privacy-safe examples and evaluate by queue before use.
-
-## Repository layout
+## Project structure
 
 ```text
-.
-??? main.py
-??? requirements.txt
-??? LICENSE
-??? README.md
+helpdesk-ticket-router/
+|-- main.py
+|-- requirements.txt
+`-- README.md
 ```
+
+## Data and limitations
+
+Training examples are embedded in `main.py` and are intentionally small. The project demonstrates the routing workflow but does not establish real-world ticket accuracy. Before production use, train on privacy-safe reviewed tickets and measure per-queue precision and recall.
